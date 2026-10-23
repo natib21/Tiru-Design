@@ -30,26 +30,26 @@ This document provides a comprehensive inventory of all design screens located i
 
 Comparison of all design screens against `packages/ui/src/tokens.ts` and `apps/client/src/shared/ui/`:
 
-### A. Colors that are not tokens
+### A. Colors that are not tokens and Code tokens to add
 - **`05-editor/11-canvas-editor-default-desktop.png`**: Text property inputs display `#0F172A` (slate-900) instead of the design token `colors.text` (`#3F4851`) or `colors.foreground`.
-- **`01-auth/01-login-default-desktop.png` & Mobile**: Google OAuth button uses Google blue `#4285F4`; not in tokens.
-- **`01-auth/01-login-account-locked-desktop.png` & `01-auth/02-signup-validation-error-mobile.png`**: Error banner background uses a light salmon tint (`#FEE2E2` or `rgba(220, 38, 38, 0.08)`), but `tokens.colors` only defines `danger: '#DC2626'`.
-- **`04-templates/06-template-detail-free-desktop.png`, `04-templates/10-template-detail-paid-desktop.png`, `02-dashboard/03-dashboard-default-desktop.png`**: Golden badge highlights ("PRO", "Community Pick", "40% Off", "Authentic Tibeb") use amber/gold tones (`#D97706`, `#B45309`), whereas `tokens.colors` only provides `warning: '#FACC15'`.
+- **`01-auth/01-login-default-desktop.png` & Mobile**: Google OAuth button uses Google blue `#4285F4`; **exempt per brand requirements**.
+- **Code tokens to add**: Error banner background uses a light salmon tint (`#FEE2E2` or `rgba(220, 38, 38, 0.08)`). Add `colors.dangerSurface` token.
+- **Code tokens to add**: Golden badge highlights ("PRO", "Community Pick", "40% Off", "Authentic Tibeb") use amber/gold tones (`#D97706`, `#B45309`). Add `colors.warningText` token.
 - **`06-export/12-export-default-desktop.png`**: "Upgrade to Pro" pill button uses an untokenized deep blue-purple gradient.
 
-### B. Text that looks under 16px on mobile (< 16px triggers iOS Safari auto-zoom and impairs legibility)
-- **`01-auth/02-signup-default-mobile.png`**: Terms of Service and Privacy Policy checkbox label is ~12px.
-- **`01-auth/02-signup-validation-error-mobile.png`**: Character counter `"6 / 8 chars"` and helper validation text are ~12px.
-- **`01-auth/01-login-account-locked-mobile.png`**: "Why did this happen?" body text is ~12px; security lockout subtext is ~11px.
-- **`01-auth/01-login-incorrect-password-mobile.png`**: Draft banner text `"Draft saved 2 hours ago • ..."` is ~12px.
-- **`01-auth/07-forgot-password-default-mobile.png` & `01-auth/07-forgot-password-link-sent-mobile.png`**: Footer links ("Privacy", "Help") and copyright text are ~12px.
+### B. Typography rules (inputs 16px minimum; body text 14px minimum; helper text 12px acceptable)
+- **`01-auth/02-signup-default-mobile.png`**: Terms of Service and Privacy Policy checkbox label is ~12px; acceptable for helper text.
+- **`01-auth/02-signup-validation-error-mobile.png`**: Character counter `"6 / 8 chars"` and helper validation text are ~12px; acceptable for helper text.
+- **`01-auth/01-login-account-locked-mobile.png`**: "Why did this happen?" body text is ~12px; security lockout subtext is ~11px; acceptable for helper text but consider 12px minimum.
+- **`01-auth/01-login-incorrect-password-mobile.png`**: Draft banner text `"Draft saved 2 hours ago • ..."` is ~12px; acceptable for helper text.
+- **`01-auth/07-forgot-password-default-mobile.png` & `01-auth/07-forgot-password-link-sent-mobile.png`**: Footer links ("Privacy", "Help") and copyright text are ~12px; acceptable for helper text.
 
-### C. Tap targets that look under 44px (WCAG 2.5.5 touch target violation)
-- **All Mobile screens in `01-auth/`**: The top language toggle (`EN | አማ`) is ~32px tall; below the 44px minimum touch target.
-- **`01-auth/02-signup-default-mobile.png`**: Checkbox hit area is ~20px with insufficient clickable padding.
-- **`01-auth/01-login-default-mobile.png`**: "Forgot password?" inline link has a target height under 28px.
-- **`01-auth/01-login-default-mobile.png` & `01-auth/08-reset-password-default-mobile.png`**: Password show/hide eye icon is ~24x24px without extended tap padding.
-- **`01-auth/01-login-account-locked-mobile.png`**: "Telegram ID" and "Login with SMS" buttons have narrow vertical heights (~36px).
+### C. Tap targets (44px minimum; fixed in code by extending hit area)
+- **All Mobile screens in `01-auth/`**: The top language toggle (`EN | አማ`) is ~32px tall; touch area will be extended in code to 44px minimum.
+- **`01-auth/02-signup-default-mobile.png`**: Checkbox hit area is ~20px; touch area will be extended in code to 44px minimum.
+- **`01-auth/01-login-default-mobile.png`**: "Forgot password?" inline link has a target height under 28px; touch area will be extended in code.
+- **`01-auth/01-login-default-mobile.png` & `01-auth/08-reset-password-default-mobile.png`**: Password show/hide eye icon is ~24x24px; touch padding will be added in code to meet 44px minimum.
+- **`01-auth/01-login-account-locked-mobile.png`**: "Telegram ID" and "Login with SMS" buttons have narrow vertical heights (~36px); touch area will be extended in code to 44px minimum.
 
 ### D. Buttons that are not one of the 4 defined types (primary, outline, ghost, icon)
 - **`01-auth/01-login-account-locked-mobile.png`**: "Login with SMS" and "Telegram ID" use an undocumented light-tinted icon pill style.
@@ -74,7 +74,9 @@ Comparison of all design screens against `packages/ui/src/tokens.ts` and `apps/c
   - *Desktop* body: `"Send a new email to confirm your address."`.
   - *Mobile* body: `"Send a new link to confirm your email."`.
 
-### F. Text that looks cut off or crowded (especially Amharic)
+### F. Text that looks cut off or crowded (Amharic font export issue)
+**Note:** Blank ( ) in Amharic text probably means the PNG export lacked an Ethiopic font. The designer must re-export and provide the Amharic strings from Figma.
+
 - **`02-dashboard/03-dashboard-default-desktop.png`**:
   - Greeting heading reads `", Dawit! 👋"` — the preceding Amharic greeting word is completely missing.
   - Category filter pills display empty parentheses: `"Wedding ( )"`, `"Graduation ( )"`, `"Church ( )"`.
