@@ -1,742 +1,682 @@
 {
-  "openapi": "3.0.0",
-  "paths": {
-    "/health": {
-      "get": {
-        "operationId": "HealthController_health",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        }
-      }
-    },
-    "/ready": {
-      "get": {
-        "operationId": "HealthController_ready",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        }
-      }
-    },
-    "/templates": {
-      "get": {
-        "operationId": "TemplatesController_list",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        }
-      }
-    },
-    "/templates/{id}": {
-      "get": {
-        "operationId": "TemplatesController_findOne",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        }
-      }
-    },
-    "/templates/{id}/use": {
-      "post": {
-        "operationId": "TemplatesController_useTemplate",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "201": {
-            "description": ""
-          }
-        }
-      }
-    },
-    "/admin/templates": {
-      "get": {
-        "operationId": "AdminTemplatesController_list",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        }
-      },
-      "post": {
-        "operationId": "AdminTemplatesController_create",
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CreateTemplateDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": ""
-          }
-        }
-      }
-    },
-    "/admin/templates/{id}": {
-      "get": {
-        "operationId": "AdminTemplatesController_findOne",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        }
-      },
-      "patch": {
-        "operationId": "AdminTemplatesController_update",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateTemplateDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        }
-      }
-    },
-    "/admin/templates/{id}/publish": {
-      "post": {
-        "operationId": "AdminTemplatesController_publish",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "201": {
-            "description": ""
-          }
-        }
-      }
-    },
-    "/admin/templates/{id}/unpublish": {
-      "post": {
-        "operationId": "AdminTemplatesController_unpublish",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "201": {
-            "description": ""
-          }
-        }
-      }
-    },
-    "/workspaces": {
-      "get": {
-        "operationId": "WorkspacesController_listWorkspaces",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        }
-      },
-      "post": {
-        "operationId": "WorkspacesController_createWorkspace",
-        "parameters": [],
-        "responses": {
-          "201": {
-            "description": ""
-          }
-        }
-      }
-    },
-    "/workspaces/{id}": {
-      "get": {
-        "operationId": "WorkspacesController_getWorkspace",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        }
-      }
-    },
-    "/test/policy/workspace-read": {
-      "get": {
-        "operationId": "PolicyTestController_testWorkspaceRead",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        }
-      }
-    },
-    "/test/policy/workspace-update": {
-      "get": {
-        "operationId": "PolicyTestController_testWorkspaceUpdate",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        }
-      }
-    },
-    "/test/policy/workspace-delete": {
-      "get": {
-        "operationId": "PolicyTestController_testWorkspaceDelete",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        }
-      }
-    },
-    "/test/policy/member-manage": {
-      "get": {
-        "operationId": "PolicyTestController_testMemberManage",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        }
-      }
-    },
-    "/test/policy/project-create": {
-      "get": {
-        "operationId": "PolicyTestController_testProjectCreate",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        }
-      }
-    },
-    "/test/policy/project-read": {
-      "get": {
-        "operationId": "PolicyTestController_testProjectRead",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        }
-      }
-    },
-    "/test/policy/project-update": {
-      "get": {
-        "operationId": "PolicyTestController_testProjectUpdate",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        }
-      }
-    },
-    "/test/policy/project-delete": {
-      "get": {
-        "operationId": "PolicyTestController_testProjectDelete",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        }
-      }
-    },
-    "/test/policy/unknown-action": {
-      "get": {
-        "operationId": "PolicyTestController_testUnknownAction",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        }
-      }
-    },
-    "/test/policy/no-workspace-context": {
-      "get": {
-        "operationId": "PolicyTestController_testNoWorkspaceContext",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        }
-      }
-    },
-    "/auth/register": {
-      "post": {
-        "operationId": "AuthController_register",
-        "parameters": [
-          {
-            "name": "user-agent",
-            "required": true,
-            "in": "header",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "201": {
-            "description": ""
-          }
-        }
-      }
-    },
-    "/auth/login": {
-      "post": {
-        "operationId": "AuthController_login",
-        "parameters": [
-          {
-            "name": "user-agent",
-            "required": true,
-            "in": "header",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        }
-      }
-    },
-    "/auth/refresh": {
-      "post": {
-        "operationId": "AuthController_refresh",
-        "parameters": [
-          {
-            "name": "user-agent",
-            "required": true,
-            "in": "header",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        }
-      }
-    },
-    "/auth/logout": {
-      "post": {
-        "operationId": "AuthController_logout",
-        "parameters": [
-          {
-            "name": "user-agent",
-            "required": true,
-            "in": "header",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": ""
-          }
-        }
-      }
-    },
-    "/auth/me": {
-      "get": {
-        "operationId": "AuthController_me",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        }
-      }
-    },
-    "/auth/google": {
-      "get": {
-        "operationId": "AuthController_googleAuth",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        }
-      }
-    },
-    "/auth/google/callback": {
-      "get": {
-        "operationId": "AuthController_googleAuthRedirect",
-        "parameters": [
-          {
-            "name": "user-agent",
-            "required": true,
-            "in": "header",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        }
-      }
-    },
-    "/auth/verify-phone": {
-      "post": {
-        "operationId": "VerificationController_verifyPhone",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        }
-      }
-    },
-    "/auth/resend-phone-otp": {
-      "post": {
-        "operationId": "VerificationController_resendPhoneOtp",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        }
-      }
-    },
-    "/auth/verify-email": {
-      "post": {
-        "operationId": "VerificationController_verifyEmail",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        }
-      }
-    },
-    "/auth/resend-email-verification": {
-      "post": {
-        "operationId": "VerificationController_resendEmailVerification",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        }
-      }
-    },
-    "/auth/forgot-password": {
-      "post": {
-        "operationId": "PasswordController_forgotPassword",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        }
-      }
-    },
-    "/auth/reset-password": {
-      "post": {
-        "operationId": "PasswordController_resetPassword",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        }
-      }
-    },
-    "/auth/change-password": {
-      "post": {
-        "operationId": "PasswordController_changePassword",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        }
-      }
-    },
-    "/projects": {
-      "post": {
-        "operationId": "ProjectsController_create",
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CreateProjectDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": ""
-          }
-        }
-      },
-      "get": {
-        "operationId": "ProjectsController_list",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        }
-      }
-    },
-    "/projects/{id}": {
-      "get": {
-        "operationId": "ProjectsController_findOne",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        }
-      },
-      "patch": {
-        "operationId": "ProjectsController_update",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateProjectDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        }
-      },
-      "delete": {
-        "operationId": "ProjectsController_remove",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": ""
-          }
-        }
-      }
-    },
-    "/projects/{id}/content": {
-      "put": {
-        "operationId": "ProjectsController_updateContent",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateContentDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        }
-      }
-    },
-    "/projects/{id}/duplicate": {
-      "post": {
-        "operationId": "ProjectsController_duplicate",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "201": {
-            "description": ""
-          }
-        }
-      }
-    }
-  },
-  "info": {
-    "title": "TiruDesign API",
-    "description": "Multi-tenant design platform API for the Ethiopian market",
-    "version": "1.0",
-    "contact": {}
-  },
-  "tags": [
-    {
-      "name": "auth",
-      "description": "Authentication endpoints"
-    },
-    {
-      "name": "identity",
-      "description": "Identity and user management"
-    }
-  ],
-  "servers": [],
-  "components": {
-    "securitySchemes": {
-      "JWT-auth": {
-        "scheme": "bearer",
-        "bearerFormat": "JWT",
-        "type": "http",
-        "name": "JWT",
-        "description": "Enter JWT token",
-        "in": "header"
-      }
-    },
-    "schemas": {
-      "CreateTemplateDto": {
-        "type": "object",
-        "properties": {}
-      },
-      "UpdateTemplateDto": {
-        "type": "object",
-        "properties": {}
-      },
-      "CreateProjectDto": {
-        "type": "object",
-        "properties": {}
-      },
-      "UpdateProjectDto": {
-        "type": "object",
-        "properties": {}
-      },
-      "UpdateContentDto": {
-        "type": "object",
-        "properties": {}
-      }
-    }
-  }
+    "openapi":  "3.0.0",
+    "paths":  {
+                  "/health":  {
+                                  "get":  {
+                                              "operationId":  "HealthController_health",
+                                              "parameters":  [
+
+                                                             ],
+                                              "responses":  {
+                                                                "200":  {
+                                                                            "description":  ""
+                                                                        }
+                                                            }
+                                          }
+                              },
+                  "/ready":  {
+                                 "get":  {
+                                             "operationId":  "HealthController_ready",
+                                             "parameters":  [
+
+                                                            ],
+                                             "responses":  {
+                                                               "200":  {
+                                                                           "description":  ""
+                                                                       }
+                                                           }
+                                         }
+                             },
+                  "/templates":  {
+                                     "get":  {
+                                                 "operationId":  "TemplatesController_list",
+                                                 "parameters":  [
+
+                                                                ],
+                                                 "responses":  {
+                                                                   "200":  {
+                                                                               "description":  ""
+                                                                           }
+                                                               }
+                                             }
+                                 },
+                  "/templates/{id}":  {
+                                          "get":  {
+                                                      "operationId":  "TemplatesController_findOne",
+                                                      "parameters":  [
+                                                                         {
+                                                                             "name":  "id",
+                                                                             "required":  true,
+                                                                             "in":  "path",
+                                                                             "schema":  {
+                                                                                            "type":  "string"
+                                                                                        }
+                                                                         }
+                                                                     ],
+                                                      "responses":  {
+                                                                        "200":  {
+                                                                                    "description":  ""
+                                                                                }
+                                                                    }
+                                                  }
+                                      },
+                  "/templates/{id}/use":  {
+                                              "post":  {
+                                                           "operationId":  "TemplatesController_useTemplate",
+                                                           "parameters":  [
+                                                                              {
+                                                                                  "name":  "id",
+                                                                                  "required":  true,
+                                                                                  "in":  "path",
+                                                                                  "schema":  {
+                                                                                                 "type":  "string"
+                                                                                             }
+                                                                              }
+                                                                          ],
+                                                           "responses":  {
+                                                                             "201":  {
+                                                                                         "description":  ""
+                                                                                     }
+                                                                         }
+                                                       }
+                                          },
+                  "/admin/templates":  {
+                                           "get":  {
+                                                       "operationId":  "AdminTemplatesController_list",
+                                                       "parameters":  [
+
+                                                                      ],
+                                                       "responses":  {
+                                                                         "200":  {
+                                                                                     "description":  ""
+                                                                                 }
+                                                                     }
+                                                   },
+                                           "post":  {
+                                                        "operationId":  "AdminTemplatesController_create",
+                                                        "parameters":  [
+
+                                                                       ],
+                                                        "requestBody":  {
+                                                                            "required":  true,
+                                                                            "content":  {
+                                                                                            "application/json":  {
+                                                                                                                     "schema":  {
+                                                                                                                                    "$ref":  "#/components/schemas/CreateTemplateDto"
+                                                                                                                                }
+                                                                                                                 }
+                                                                                        }
+                                                                        },
+                                                        "responses":  {
+                                                                          "201":  {
+                                                                                      "description":  ""
+                                                                                  }
+                                                                      }
+                                                    }
+                                       },
+                  "/admin/templates/{id}":  {
+                                                "get":  {
+                                                            "operationId":  "AdminTemplatesController_findOne",
+                                                            "parameters":  [
+                                                                               {
+                                                                                   "name":  "id",
+                                                                                   "required":  true,
+                                                                                   "in":  "path",
+                                                                                   "schema":  {
+                                                                                                  "type":  "string"
+                                                                                              }
+                                                                               }
+                                                                           ],
+                                                            "responses":  {
+                                                                              "200":  {
+                                                                                          "description":  ""
+                                                                                      }
+                                                                          }
+                                                        },
+                                                "patch":  {
+                                                              "operationId":  "AdminTemplatesController_update",
+                                                              "parameters":  [
+                                                                                 {
+                                                                                     "name":  "id",
+                                                                                     "required":  true,
+                                                                                     "in":  "path",
+                                                                                     "schema":  {
+                                                                                                    "type":  "string"
+                                                                                                }
+                                                                                 }
+                                                                             ],
+                                                              "requestBody":  {
+                                                                                  "required":  true,
+                                                                                  "content":  {
+                                                                                                  "application/json":  {
+                                                                                                                           "schema":  {
+                                                                                                                                          "$ref":  "#/components/schemas/UpdateTemplateDto"
+                                                                                                                                      }
+                                                                                                                       }
+                                                                                              }
+                                                                              },
+                                                              "responses":  {
+                                                                                "200":  {
+                                                                                            "description":  ""
+                                                                                        }
+                                                                            }
+                                                          }
+                                            },
+                  "/admin/templates/{id}/publish":  {
+                                                        "post":  {
+                                                                     "operationId":  "AdminTemplatesController_publish",
+                                                                     "parameters":  [
+                                                                                        {
+                                                                                            "name":  "id",
+                                                                                            "required":  true,
+                                                                                            "in":  "path",
+                                                                                            "schema":  {
+                                                                                                           "type":  "string"
+                                                                                                       }
+                                                                                        }
+                                                                                    ],
+                                                                     "responses":  {
+                                                                                       "201":  {
+                                                                                                   "description":  ""
+                                                                                               }
+                                                                                   }
+                                                                 }
+                                                    },
+                  "/admin/templates/{id}/unpublish":  {
+                                                          "post":  {
+                                                                       "operationId":  "AdminTemplatesController_unpublish",
+                                                                       "parameters":  [
+                                                                                          {
+                                                                                              "name":  "id",
+                                                                                              "required":  true,
+                                                                                              "in":  "path",
+                                                                                              "schema":  {
+                                                                                                             "type":  "string"
+                                                                                                         }
+                                                                                          }
+                                                                                      ],
+                                                                       "responses":  {
+                                                                                         "201":  {
+                                                                                                     "description":  ""
+                                                                                                 }
+                                                                                     }
+                                                                   }
+                                                      },
+                  "/workspaces":  {
+                                      "get":  {
+                                                  "operationId":  "WorkspacesController_listWorkspaces",
+                                                  "parameters":  [
+
+                                                                 ],
+                                                  "responses":  {
+                                                                    "200":  {
+                                                                                "description":  ""
+                                                                            }
+                                                                }
+                                              },
+                                      "post":  {
+                                                   "operationId":  "WorkspacesController_createWorkspace",
+                                                   "parameters":  [
+
+                                                                  ],
+                                                   "responses":  {
+                                                                     "201":  {
+                                                                                 "description":  ""
+                                                                             }
+                                                                 }
+                                               }
+                                  },
+                  "/workspaces/{id}":  {
+                                           "get":  {
+                                                       "operationId":  "WorkspacesController_getWorkspace",
+                                                       "parameters":  [
+                                                                          {
+                                                                              "name":  "id",
+                                                                              "required":  true,
+                                                                              "in":  "path",
+                                                                              "schema":  {
+                                                                                             "type":  "string"
+                                                                                         }
+                                                                          }
+                                                                      ],
+                                                       "responses":  {
+                                                                         "200":  {
+                                                                                     "description":  ""
+                                                                                 }
+                                                                     }
+                                                   }
+                                       },
+                  "/auth/register":  {
+                                         "post":  {
+                                                      "operationId":  "AuthController_register",
+                                                      "parameters":  [
+                                                                         {
+                                                                             "name":  "user-agent",
+                                                                             "required":  true,
+                                                                             "in":  "header",
+                                                                             "schema":  {
+                                                                                            "type":  "string"
+                                                                                        }
+                                                                         }
+                                                                     ],
+                                                      "responses":  {
+                                                                        "201":  {
+                                                                                    "description":  ""
+                                                                                }
+                                                                    }
+                                                  }
+                                     },
+                  "/auth/login":  {
+                                      "post":  {
+                                                   "operationId":  "AuthController_login",
+                                                   "parameters":  [
+                                                                      {
+                                                                          "name":  "user-agent",
+                                                                          "required":  true,
+                                                                          "in":  "header",
+                                                                          "schema":  {
+                                                                                         "type":  "string"
+                                                                                     }
+                                                                      }
+                                                                  ],
+                                                   "responses":  {
+                                                                     "200":  {
+                                                                                 "description":  ""
+                                                                             }
+                                                                 }
+                                               }
+                                  },
+                  "/auth/refresh":  {
+                                        "post":  {
+                                                     "operationId":  "AuthController_refresh",
+                                                     "parameters":  [
+                                                                        {
+                                                                            "name":  "user-agent",
+                                                                            "required":  true,
+                                                                            "in":  "header",
+                                                                            "schema":  {
+                                                                                           "type":  "string"
+                                                                                       }
+                                                                        }
+                                                                    ],
+                                                     "responses":  {
+                                                                       "200":  {
+                                                                                   "description":  ""
+                                                                               }
+                                                                   }
+                                                 }
+                                    },
+                  "/auth/logout":  {
+                                       "post":  {
+                                                    "operationId":  "AuthController_logout",
+                                                    "parameters":  [
+                                                                       {
+                                                                           "name":  "user-agent",
+                                                                           "required":  true,
+                                                                           "in":  "header",
+                                                                           "schema":  {
+                                                                                          "type":  "string"
+                                                                                      }
+                                                                       }
+                                                                   ],
+                                                    "responses":  {
+                                                                      "204":  {
+                                                                                  "description":  ""
+                                                                              }
+                                                                  }
+                                                }
+                                   },
+                  "/auth/me":  {
+                                   "get":  {
+                                               "operationId":  "AuthController_me",
+                                               "parameters":  [
+
+                                                              ],
+                                               "responses":  {
+                                                                 "200":  {
+                                                                             "description":  ""
+                                                                         }
+                                                             }
+                                           }
+                               },
+                  "/auth/google":  {
+                                       "get":  {
+                                                   "operationId":  "AuthController_googleAuth",
+                                                   "parameters":  [
+
+                                                                  ],
+                                                   "responses":  {
+                                                                     "200":  {
+                                                                                 "description":  ""
+                                                                             }
+                                                                 }
+                                               }
+                                   },
+                  "/auth/google/callback":  {
+                                                "get":  {
+                                                            "operationId":  "AuthController_googleAuthRedirect",
+                                                            "parameters":  [
+                                                                               {
+                                                                                   "name":  "user-agent",
+                                                                                   "required":  true,
+                                                                                   "in":  "header",
+                                                                                   "schema":  {
+                                                                                                  "type":  "string"
+                                                                                              }
+                                                                               }
+                                                                           ],
+                                                            "responses":  {
+                                                                              "200":  {
+                                                                                          "description":  ""
+                                                                                      }
+                                                                          }
+                                                        }
+                                            },
+                  "/auth/verify-phone":  {
+                                             "post":  {
+                                                          "operationId":  "VerificationController_verifyPhone",
+                                                          "parameters":  [
+
+                                                                         ],
+                                                          "responses":  {
+                                                                            "200":  {
+                                                                                        "description":  ""
+                                                                                    }
+                                                                        }
+                                                      }
+                                         },
+                  "/auth/resend-phone-otp":  {
+                                                 "post":  {
+                                                              "operationId":  "VerificationController_resendPhoneOtp",
+                                                              "parameters":  [
+
+                                                                             ],
+                                                              "responses":  {
+                                                                                "200":  {
+                                                                                            "description":  ""
+                                                                                        }
+                                                                            }
+                                                          }
+                                             },
+                  "/auth/verify-email":  {
+                                             "post":  {
+                                                          "operationId":  "VerificationController_verifyEmail",
+                                                          "parameters":  [
+
+                                                                         ],
+                                                          "responses":  {
+                                                                            "200":  {
+                                                                                        "description":  ""
+                                                                                    }
+                                                                        }
+                                                      }
+                                         },
+                  "/auth/resend-email-verification":  {
+                                                          "post":  {
+                                                                       "operationId":  "VerificationController_resendEmailVerification",
+                                                                       "parameters":  [
+
+                                                                                      ],
+                                                                       "responses":  {
+                                                                                         "200":  {
+                                                                                                     "description":  ""
+                                                                                                 }
+                                                                                     }
+                                                                   }
+                                                      },
+                  "/auth/forgot-password":  {
+                                                "post":  {
+                                                             "operationId":  "PasswordController_forgotPassword",
+                                                             "parameters":  [
+
+                                                                            ],
+                                                             "responses":  {
+                                                                               "200":  {
+                                                                                           "description":  ""
+                                                                                       }
+                                                                           }
+                                                         }
+                                            },
+                  "/auth/reset-password":  {
+                                               "post":  {
+                                                            "operationId":  "PasswordController_resetPassword",
+                                                            "parameters":  [
+
+                                                                           ],
+                                                            "responses":  {
+                                                                              "200":  {
+                                                                                          "description":  ""
+                                                                                      }
+                                                                          }
+                                                        }
+                                           },
+                  "/auth/change-password":  {
+                                                "post":  {
+                                                             "operationId":  "PasswordController_changePassword",
+                                                             "parameters":  [
+
+                                                                            ],
+                                                             "responses":  {
+                                                                               "200":  {
+                                                                                           "description":  ""
+                                                                                       }
+                                                                           }
+                                                         }
+                                            },
+                  "/projects":  {
+                                    "post":  {
+                                                 "operationId":  "ProjectsController_create",
+                                                 "parameters":  [
+
+                                                                ],
+                                                 "requestBody":  {
+                                                                     "required":  true,
+                                                                     "content":  {
+                                                                                     "application/json":  {
+                                                                                                              "schema":  {
+                                                                                                                             "$ref":  "#/components/schemas/CreateProjectDto"
+                                                                                                                         }
+                                                                                                          }
+                                                                                 }
+                                                                 },
+                                                 "responses":  {
+                                                                   "201":  {
+                                                                               "description":  ""
+                                                                           }
+                                                               }
+                                             },
+                                    "get":  {
+                                                "operationId":  "ProjectsController_list",
+                                                "parameters":  [
+
+                                                               ],
+                                                "responses":  {
+                                                                  "200":  {
+                                                                              "description":  ""
+                                                                          }
+                                                              }
+                                            }
+                                },
+                  "/projects/{id}":  {
+                                         "get":  {
+                                                     "operationId":  "ProjectsController_findOne",
+                                                     "parameters":  [
+                                                                        {
+                                                                            "name":  "id",
+                                                                            "required":  true,
+                                                                            "in":  "path",
+                                                                            "schema":  {
+                                                                                           "type":  "string"
+                                                                                       }
+                                                                        }
+                                                                    ],
+                                                     "responses":  {
+                                                                       "200":  {
+                                                                                   "description":  ""
+                                                                               }
+                                                                   }
+                                                 },
+                                         "patch":  {
+                                                       "operationId":  "ProjectsController_update",
+                                                       "parameters":  [
+                                                                          {
+                                                                              "name":  "id",
+                                                                              "required":  true,
+                                                                              "in":  "path",
+                                                                              "schema":  {
+                                                                                             "type":  "string"
+                                                                                         }
+                                                                          }
+                                                                      ],
+                                                       "requestBody":  {
+                                                                           "required":  true,
+                                                                           "content":  {
+                                                                                           "application/json":  {
+                                                                                                                    "schema":  {
+                                                                                                                                   "$ref":  "#/components/schemas/UpdateProjectDto"
+                                                                                                                               }
+                                                                                                                }
+                                                                                       }
+                                                                       },
+                                                       "responses":  {
+                                                                         "200":  {
+                                                                                     "description":  ""
+                                                                                 }
+                                                                     }
+                                                   },
+                                         "delete":  {
+                                                        "operationId":  "ProjectsController_remove",
+                                                        "parameters":  [
+                                                                           {
+                                                                               "name":  "id",
+                                                                               "required":  true,
+                                                                               "in":  "path",
+                                                                               "schema":  {
+                                                                                              "type":  "string"
+                                                                                          }
+                                                                           }
+                                                                       ],
+                                                        "responses":  {
+                                                                          "204":  {
+                                                                                      "description":  ""
+                                                                                  }
+                                                                      }
+                                                    }
+                                     },
+                  "/projects/{id}/content":  {
+                                                 "put":  {
+                                                             "operationId":  "ProjectsController_updateContent",
+                                                             "parameters":  [
+                                                                                {
+                                                                                    "name":  "id",
+                                                                                    "required":  true,
+                                                                                    "in":  "path",
+                                                                                    "schema":  {
+                                                                                                   "type":  "string"
+                                                                                               }
+                                                                                }
+                                                                            ],
+                                                             "requestBody":  {
+                                                                                 "required":  true,
+                                                                                 "content":  {
+                                                                                                 "application/json":  {
+                                                                                                                          "schema":  {
+                                                                                                                                         "$ref":  "#/components/schemas/UpdateContentDto"
+                                                                                                                                     }
+                                                                                                                      }
+                                                                                             }
+                                                                             },
+                                                             "responses":  {
+                                                                               "200":  {
+                                                                                           "description":  ""
+                                                                                       }
+                                                                           }
+                                                         }
+                                             },
+                  "/projects/{id}/duplicate":  {
+                                                   "post":  {
+                                                                "operationId":  "ProjectsController_duplicate",
+                                                                "parameters":  [
+                                                                                   {
+                                                                                       "name":  "id",
+                                                                                       "required":  true,
+                                                                                       "in":  "path",
+                                                                                       "schema":  {
+                                                                                                      "type":  "string"
+                                                                                                  }
+                                                                                   }
+                                                                               ],
+                                                                "responses":  {
+                                                                                  "201":  {
+                                                                                              "description":  ""
+                                                                                          }
+                                                                              }
+                                                            }
+                                               }
+              },
+    "info":  {
+                 "title":  "TiruDesign API",
+                 "description":  "Multi-tenant design platform API for the Ethiopian market",
+                 "version":  "1.0",
+                 "contact":  {
+
+                             }
+             },
+    "tags":  [
+                 {
+                     "name":  "auth",
+                     "description":  "Authentication endpoints"
+                 },
+                 {
+                     "name":  "identity",
+                     "description":  "Identity and user management"
+                 }
+             ],
+    "servers":  [
+
+                ],
+    "components":  {
+                       "securitySchemes":  {
+                                               "JWT-auth":  {
+                                                                "scheme":  "bearer",
+                                                                "bearerFormat":  "JWT",
+                                                                "type":  "http",
+                                                                "name":  "JWT",
+                                                                "description":  "Enter JWT token",
+                                                                "in":  "header"
+                                                            }
+                                           },
+                       "schemas":  {
+                                       "CreateTemplateDto":  {
+                                                                 "type":  "object",
+                                                                 "properties":  {
+
+                                                                                }
+                                                             },
+                                       "UpdateTemplateDto":  {
+                                                                 "type":  "object",
+                                                                 "properties":  {
+
+                                                                                }
+                                                             },
+                                       "CreateProjectDto":  {
+                                                                "type":  "object",
+                                                                "properties":  {
+
+                                                                               }
+                                                            },
+                                       "UpdateProjectDto":  {
+                                                                "type":  "object",
+                                                                "properties":  {
+
+                                                                               }
+                                                            },
+                                       "UpdateContentDto":  {
+                                                                "type":  "object",
+                                                                "properties":  {
+
+                                                                               }
+                                                            }
+                                   }
+                   }
 }
